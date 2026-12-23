@@ -191,3 +191,20 @@ a:focus-visible,button:focus-visible{outline:3px solid #27b64c;outline-offset:3p
 .category-grid>.category-card{flex-basis:86%}.category-image{height:260px}
 .trust-grid{padding:40px 0}
 }
+/* Floating call button, above WhatsApp */
+.call-float{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:#1b2a54;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 8px 24px #0004;transition:scale .2s}
+.call-float:hover{scale:1.1}.call-float img{width:26px;height:26px;filter:brightness(0) invert(1)}
+/* Small phones */
+@media(max-width:360px){
+.trust-grid,.footer-main{grid-template-columns:1fr}
+.brand{width:160px}.slide-text h2{font-size:30px}
+.wa-float,.call-float{width:50px;height:50px;right:12px}.call-float{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+/* Tablet portrait: photo above, text below */
+@media(min-width:761px) and (max-width:1080px) and (orientation:portrait){
+.slide{height:auto;min-height:0;display:flex;flex-direction:column}
+.slide>img{position:static;width:100%;height:auto;-webkit-mask-image:none;mask-image:none}
+.slide-text{width:100%;height:auto;padding:36px 48px 72px}
+.slide.store{position:relative}.slide.store>picture{position:absolute;inset:0 0 48px}.slide.store picture img{width:100%;height:100%;object-fit:contain}
+.slider .arrow{display:none}
+}
